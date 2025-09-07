@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -95,6 +96,27 @@ fun Main(modifier: Modifier = Modifier) {
                 modifier = Modifier.size(100.dp)
             )
         }
+
+        Spacer(modifier = Modifier.size(10.dp))
+        /*
+        for (i in 0..50) {
+            Text(text = i.toString())
+        }
+         */
+
+        LazyColumn {
+            item {
+                Text(text = "LazyColumn表頭")
+            }
+            items(50) { index ->
+                Text(text = "$index")
+            }
+            item {
+                Text(text = "LazyColumn表尾")
+            }
+        }
+
+
 
 
     }
