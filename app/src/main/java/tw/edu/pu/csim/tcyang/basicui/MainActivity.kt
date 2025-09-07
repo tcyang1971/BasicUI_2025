@@ -7,15 +7,22 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import tw.edu.pu.csim.tcyang.basicui.ui.theme.BasicUITheme
 
 class MainActivity : ComponentActivity() {
@@ -43,8 +50,21 @@ fun Main(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally
     ){
-        Text("標題")
-        Text("作者")
+        Text(
+            text = stringResource(R.string.app_title),
+            fontSize = 25.sp,
+            color = Color.Blue,
+            fontFamily = FontFamily(Font(R.font.kai))
+        )
+
+        Spacer(modifier = Modifier.size(10.dp))
+
+        Text(
+            text = stringResource(R.string.app_author),
+            fontSize = 20.sp,
+            color = Color(0xFF654321)
+        )
+
     }
 
 }
