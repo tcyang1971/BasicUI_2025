@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -49,6 +50,16 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Main(modifier: Modifier = Modifier) {
+    var Animals = listOf(R.drawable.animal0, R.drawable.animal1,
+        R.drawable.animal2, R.drawable.animal3,
+        R.drawable.animal4, R.drawable.animal5,
+        R.drawable.animal6, R.drawable.animal7,
+        R.drawable.animal8, R.drawable.animal9)
+
+    var AnimalsName = arrayListOf("鴨子","企鵝",
+        "青蛙","貓頭鷹","海豚", "牛", "無尾熊", "獅子", "狐狸", "小雞")
+
+
     Column (
         modifier = modifier
             .fillMaxSize()
@@ -104,15 +115,16 @@ fun Main(modifier: Modifier = Modifier) {
         }
          */
 
-        LazyColumn {
-            item {
-                Text(text = "LazyColumn表頭")
-            }
+        LazyRow {
             items(50) { index ->
-                Text(text = "$index")
-            }
-            item {
-                Text(text = "LazyColumn表尾")
+                Text(text = AnimalsName[index % 10])
+
+                Image(
+                    painter = painterResource(id = Animals[index % 10]),
+                    contentDescription = "可愛動物圖片",
+                    modifier = Modifier.size(60.dp)
+                )
+                Spacer(modifier = Modifier.size(10.dp))
             }
         }
 
